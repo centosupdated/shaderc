@@ -1,17 +1,17 @@
 # Force out of source build
 %undefine __cmake_in_source_build
 
-# Release 1.3.216.0 sdk
-%global commit          b4a8e451994541ee5d40574b1ac50b8f33933aa3
+# Release 1.3.224.0 sdk
+%global commit          551f106dc64a1cacb298cc2f05613d142b53302f
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global snapshotdate    20220624
+%global snapshotdate    20220811
 
 # Glslang revision from packaged version
-%global glslang_version sdk-1.3.216.0
+%global glslang_version sdk-1.3.224.0
 
 Name:           shaderc
 Version:        2022.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A collection of tools, libraries, and tests for Vulkan shader compilation
 
 License:        ASL 2.0
@@ -126,6 +126,9 @@ sed -i 's|SPIRV/GlslangToSpv.h|glslang/SPIRV/GlslangToSpv.h|' libshaderc_util/sr
 %{_libdir}/pkgconfig/shaderc_combined.pc
 
 %changelog
+* Fri Aug 26 2022 Dave Airlie <airlied@redhat.com> - 2022.2-2
+- Update for 1.3.224.0 sdk release
+
 * Fri Jun 24 2022 Dave Airlie <airlied@redhat.com> - 2022.2-1
 - Update for 1.3.216.0 sdk release
 
